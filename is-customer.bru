@@ -1,0 +1,47 @@
+meta {
+  name: is-customer
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://uat-service-acc.mibancaintegral.com.sv/api/external/BankCustomers/api/Customer/IsCustomer
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {"documentType":30,"documentNumber":"06686869-4"}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: is-customer-false
+  
+  request: {
+    url: https://uat-service-acc.mibancaintegral.com.sv/api/external/BankCustomers/api/Customer/IsCustomer
+    method: POST
+    mode: json
+    body:json: {
+      {"documentType":30,"documentNumber":"06686869-4"}
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        {"isCustomer":false,"customerId":0,"hasJoinAccounts":false,"hasMaxOnboardingopenedAccounts":false}
+      '''
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "servicios-integral-acm",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

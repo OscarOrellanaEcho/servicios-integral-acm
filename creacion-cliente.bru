@@ -1,0 +1,150 @@
+meta {
+  name: creacion-cliente
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://uat-service-acc.mibancaintegral.com.sv/api/external/creacionCliente
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "datosDemograficos": {
+      "documentos": [
+        {
+          "esPrincipal": "S",
+          "tipoDocumento": 30,
+          "numDocumento": "066868694",
+          "fechaExpedicion": "05/05/2022",
+          "paisExpedicion": 300,
+          "departamentoExpedicion": 6,
+          "municipioExpedicion": 14,
+          "fechaVencimiento": "04/05/2030",
+          "lugarExpedicion": "SAN SALVADOR, SAN SALVADOR"
+        }
+      ],
+      "primerNombre": "OSCAR",
+      "segundoNombre": "ALEJANDRO",
+      "tercerNombre": "",
+      "primerApellido": "ORELLANA",
+      "segundoApellido": "MORAN",
+      "apellidoCasada": "",
+      "fechaNacimiento": "2004-04-28",
+      "paisNacimiento": 300,
+      "nacionalidad": 300,
+      "genero": "M",
+      "estadoCivil": "4"
+    },
+    "esEmpleado": "N",
+    "sabeFirmar": "S",
+    "profesion": 61,
+    "usoBel": "S",
+    "usoTrnTsc": "S",
+    "usoTrnTscReg": "N",
+    "actividadEconomica": "120102101",
+    "direccionDomicilio": {
+      "tipoDireccion": 1,
+      "descripcionTipoDir": "",
+      "direccion": "casa",
+      "pais": 300,
+      "departamento": 6,
+      "municipio": 14,
+      "telefonos": [
+        {
+          "tipoTelefono": 1,
+          "telefono": "76684927"
+        }
+      ],
+      "esNegocio": false
+    },
+    "email": "oscarore284@gmail.com",
+    "usuario": "MWONB"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: ya-existente
+  description: Servicio identifica como cliente existente pero previamente /isCustomer no lo identificó así, es por eso que se consumió la creación de cliente
+  
+  request: {
+    url: https://uat-service-acc.mibancaintegral.com.sv/api/external/creacionCliente
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "datosDemograficos": {
+          "documentos": [
+            {
+              "esPrincipal": "S",
+              "tipoDocumento": 30,
+              "numDocumento": "066868694",
+              "fechaExpedicion": "05/05/2022",
+              "paisExpedicion": 300,
+              "departamentoExpedicion": 6,
+              "municipioExpedicion": 14,
+              "fechaVencimiento": "04/05/2030",
+              "lugarExpedicion": "SAN SALVADOR, SAN SALVADOR"
+            }
+          ],
+          "primerNombre": "OSCAR",
+          "segundoNombre": "ALEJANDRO",
+          "tercerNombre": "",
+          "primerApellido": "ORELLANA",
+          "segundoApellido": "MORAN",
+          "apellidoCasada": "",
+          "fechaNacimiento": "2004-04-28",
+          "paisNacimiento": 300,
+          "nacionalidad": 300,
+          "genero": "M",
+          "estadoCivil": "4"
+        },
+        "esEmpleado": "N",
+        "sabeFirmar": "S",
+        "profesion": 61,
+        "usoBel": "S",
+        "usoTrnTsc": "S",
+        "usoTrnTscReg": "N",
+        "actividadEconomica": "120102101",
+        "direccionDomicilio": {
+          "tipoDireccion": 1,
+          "descripcionTipoDir": "",
+          "direccion": "casa",
+          "pais": 300,
+          "departamento": 6,
+          "municipio": 14,
+          "telefonos": [
+            {
+              "tipoTelefono": 1,
+              "telefono": "76684927"
+            }
+          ],
+          "esNegocio": false
+        },
+        "email": "oscarore284@gmail.com",
+        "usuario": "MWONB"
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        {"codigoRespuest":200,"cuentaCliente":"484942","errores":[{"codigo":404,"descripcion":"Error el cliente ya posee una cuenta cliente"}]}
+      '''
+    }
+  }
+}
